@@ -51,7 +51,7 @@ const notFound = false;
 	notFound ? (
 		<Layout title={`Not found`}>
 			<div class="flex min-h-full flex-col items-center justify-start px-6 pt-[20vh] pb-6 lg:pt-[24vh] lg:pb-16">
-				<main class="w-full max-w-[600px] pl-6 md:pl-10">
+				<div class="w-full max-w-[600px] pl-6 md:pl-10">
 					<div class="font-sans text-[11px] tracking-[0.1em] text-ink-70 uppercase">Error 404</div>
 					<div class="mt-3 font-serif text-[26px] leading-tight text-ink-90">Page not found</div>
 					<p class="mt-4 font-sans text-[14px] leading-[1.7] text-ink-70">
@@ -74,7 +74,7 @@ const notFound = false;
 						</svg>
 						Return home
 					</a>
-				</main>
+				</div>
 			</div>
 		</Layout>
 	) : (
@@ -85,7 +85,7 @@ const notFound = false;
 			ogType="article"
 		>
 			<div class="flex min-h-0 flex-col items-center px-6 py-6 font-sans md:py-16">
-				<main class="w-full max-w-[600px]">
+				<div class="w-full max-w-[600px]">
 					<div class="py-4">
 						<h1 class="font-serif text-[34px] leading-tight tracking-[-1px] text-ink">{title}</h1>
 
@@ -195,7 +195,7 @@ const notFound = false;
 							</div>
 						</div>
 					</div>
-				</main>
+				</div>
 			</div>
 		</Layout>
 	)

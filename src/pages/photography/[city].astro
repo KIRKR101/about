@@ -17,7 +17,7 @@ const images = photographyData[city as string] ?? [];
 <Layout title={`${city} Photography`} description={`Photography from ${city}.`}>
 	<link rel="preconnect" href="https://res.cloudinary.com" slot="head" />
 	<div class="flex min-h-[calc(100dvh-4rem)] flex-col items-center px-6 py-6 md:py-16">
-		<main class="w-full max-w-[600px]">
+		<div class="w-full max-w-[600px]">
 			<div class="flex items-end justify-between gap-4 py-4">
 				<div>
 					<h1 class="font-serif text-[34px] leading-tight tracking-[-1px] text-ink">
@@ -49,6 +49,6 @@ const images = photographyData[city as string] ?? [];
 				}
 			</div>
 			<Footer />
-		</main>
+		</div>
 	</div>
 </Layout>

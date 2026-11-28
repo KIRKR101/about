@@ -28,7 +28,7 @@ if (Astro.locals.prefersMarkdown) {
 <Layout title={`Photography`} description="A collection of photography from various cities.">
 	<link rel="preconnect" href="https://res.cloudinary.com" slot="head" />
 	<div class="flex min-h-[calc(100dvh-4rem)] flex-col items-center px-6 py-6 md:py-16">
-		<main class="w-full max-w-[600px]">
+		<div class="w-full max-w-[600px]">
 			<div class="py-4">
 				<h1 class="font-serif text-[40px] leading-tight tracking-[-1px] text-ink">
 					Photography<span class="opacity-40">.</span>
@@ -58,6 +58,6 @@ if (Astro.locals.prefersMarkdown) {
 				}
 			</div>
 			<Footer />
-		</main>
+		</div>
 	</div>
 </Layout>

@@ -38,7 +38,8 @@ const formatDate = (date: string) =>
 
 <Layout title={SITE_TITLE} description="Writing on computer engineering, and other interests.">
 	<div class="relative flex min-h-dvh flex-col items-center justify-center px-6 py-8 md:py-16">
-		<main class="relative z-10 w-full max-w-[600px]">
+		<div class="relative z-10 w-full max-w-[600px]">
+			<h1 class="sr-only">Theo Kirk</h1>
 			<section class="pb-5">
 				<p class="max-w-none font-sans text-[15px] leading-[1.7] text-ink-80 sm:text-[16px]">
 					I am a Computer Engineering student at Warwick, mostly interested in systems programming
@@ -53,7 +54,7 @@ const formatDate = (date: string) =>
 			</section>
 			<section class="py-4">
 				<div class="flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5">
-					<div class="font-serif text-[20px] leading-none text-ink-90 italic">Writings</div>
+					<h2 class="font-serif text-[20px] leading-none text-ink-90 italic">Writings</h2>
 					<a
 						href="/writings"
 						class="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] leading-none tracking-wider text-ink-70 uppercase transition-colors duration-100 hover:text-ink"
@@ -115,7 +116,7 @@ const formatDate = (date: string) =>
 
 			<section class="pt-4 pb-2">
 				<div class="flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5">
-					<div class="font-serif text-[20px] leading-none text-ink-90 italic">Projects</div>
+					<h2 class="font-serif text-[20px] leading-none text-ink-90 italic">Projects</h2>
 					<a
 						href="/projects"
 						class="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] leading-none tracking-wider text-ink-70 uppercase transition-colors duration-100 hover:text-ink"
@@ -176,6 +177,6 @@ const formatDate = (date: string) =>
 			</section>
 
 			<Footer />
-		</main>
+		</div>
 	</div>
 </Layout>
