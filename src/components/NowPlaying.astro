@@ -12,12 +12,18 @@
 	<span data-track-content class="hidden" aria-live="polite" aria-atomic="true">
 		<span data-track-status-text>I am currently listening to</span>
 		{' '}
-		<span data-track-hover-trigger class="group relative cursor-help">
+		<span
+			data-track-hover-trigger
+			tabindex="0"
+			aria-describedby="now-playing-tooltip"
+			class="group relative cursor-help"
+		>
 			<span data-track-title>Loading…</span>{' '}by{' '}<span data-track-artist>—</span>
 			<span
+				id="now-playing-tooltip"
 				role="tooltip"
 				data-track-tooltip
-				class="pointer-events-none invisible fixed top-0 left-0 z-50 w-[min(18rem,calc(100vw-2rem))] rounded-sm border border-bd bg-white p-3 text-ink-80 opacity-0 shadow-lg transition-opacity duration-150 group-hover:visible group-hover:opacity-100 dark:bg-[#101010]"
+				class="pointer-events-none invisible fixed top-0 left-0 z-50 w-[min(18rem,calc(100vw-2rem))] rounded-sm border border-bd bg-white p-3 text-ink-80 opacity-0 shadow-lg transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 dark:bg-[#101010]"
 			>
 				<span class="flex items-center gap-3">
 					<img
@@ -94,8 +100,8 @@
 					: 'The last song I listened to was';
 			setText('[data-track-title]', track.title, track.url);
 			setText('[data-track-artist]', track.artist, track.artistUrl);
-			setText('[data-hover-title]', track.title, track.url);
-			setText('[data-hover-artist]', track.artist, track.artistUrl);
+			setText('[data-hover-title]', track.title, null);
+			setText('[data-hover-artist]', track.artist, null);
 			root.querySelector('[data-track-skeleton]')?.classList.add('hidden');
 			root.querySelector('[data-track-content]')?.classList.remove('hidden');
 		}

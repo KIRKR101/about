@@ -230,8 +230,8 @@ function updateTrack() {
 	setLink(title, track.title, track.url ?? undefined);
 	setLink(artist, track.artist, track.artistUrl ?? undefined);
 	const imageUrl = coverImage(track.images);
-	setLink(elements.hoverTitle, track.title, track.url ?? undefined);
-	setLink(elements.hoverArtist, track.artist, track.artistUrl ?? undefined);
+	setLink(elements.hoverTitle, track.title);
+	setLink(elements.hoverArtist, track.artist);
 	if (elements.hoverCover) {
 		if (imageUrl) {
 			elements.hoverCover.src = imageUrl;
@@ -496,7 +496,13 @@ function initTrackPolling() {
 		tooltip.style.top = `${Math.max(margin, Math.min(top, window.innerHeight - bounds.height - margin))}px`;
 	};
 	const onPointerMove = (event: PointerEvent) => positionTooltip(event.clientX, event.clientY);
+	const onTrackFocus = (event: FocusEvent) => {
+		const target = event.target as HTMLElement;
+		const bounds = target.getBoundingClientRect();
+		positionTooltip(bounds.left, bounds.bottom);
+	};
 	hoverTrigger?.addEventListener('pointermove', onPointerMove);
+	hoverTrigger?.addEventListener('focusin', onTrackFocus);
 
 	const image = els.image;
 	if (image) {
@@ -540,6 +546,7 @@ function initTrackPolling() {
 		window.removeEventListener('online', onOnline);
 		window.removeEventListener('focus', onFocus);
 		hoverTrigger?.removeEventListener('pointermove', onPointerMove);
+		hoverTrigger?.removeEventListener('focusin', onTrackFocus);
 	};
 
 	startPolling();
