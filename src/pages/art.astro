@@ -34,7 +34,7 @@ if (Astro.locals.prefersMarkdown)
 			<div class="mb-10 h-px bg-bd"></div>
 			<div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-2">
 				{
-					groups.map(({ name, entries }) => {
+					groups.map(({ name, entries }, index) => {
 						const thumbnail = getArtGroupThumbnail(name, entries);
 						return (
 							<a href={`/art/${artGroupSlug(name)}`} class="group no-underline">
@@ -44,7 +44,7 @@ if (Astro.locals.prefersMarkdown)
 											src={artThumbnail(thumbnail)}
 											alt={name}
 											class="h-full w-full object-cover"
-											loading="lazy"
+											loading={index < 2 ? 'eager' : 'lazy'}
 										/>
 									</div>
 									<div class="mt-3 font-serif text-[25px] text-ink-90 group-hover:underline group-hover:underline-offset-4">
