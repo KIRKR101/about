@@ -1,4 +1,3 @@
-// @ts-nocheck -- This standalone Node script reads content frontmatter dynamically.
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +10,7 @@ const outputDir = path.join(root, 'static/social');
 const width = 1200;
 const height = 630;
 
+/** @param {string} name */
 async function readCollection(name) {
 	const directory = path.join(root, 'src/content', name);
 	const files = (await readdir(directory)).filter((file) => /\.(md|mdx)$/.test(file));
@@ -26,6 +26,7 @@ async function readCollection(name) {
 	);
 }
 
+/** @param {string} text @param {number} maxChars @param {number} maxLines */
 function wrap(text, maxChars, maxLines) {
 	const lines = [];
 	let line = '';
@@ -48,6 +49,7 @@ function wrap(text, maxChars, maxLines) {
 	return wrap(`${clipped}…`, maxChars, maxLines);
 }
 
+/** @param {string} text */
 function escapeXml(text) {
 	return text
 		.replace(/&/g, '&amp;')
@@ -56,6 +58,7 @@ function escapeXml(text) {
 		.replace(/"/g, '&quot;');
 }
 
+/** @param {string} title @param {string} description */
 function renderSvg(title, description = '') {
 	const titleSize = title.length > 90 ? 48 : title.length > 52 ? 60 : 76;
 	const titleLines = wrap(title, Math.floor(950 / (titleSize * 0.52)), 3);
@@ -66,6 +69,7 @@ function renderSvg(title, description = '') {
 		Math.round((height - titleLines.length * titleLineHeight) / 2) + 30
 	);
 	const descriptionTop = height - 76 - descriptionLines.length * 40;
+	/** @param {string[]} lines @param {number} x @param {number} y @param {number} lineHeight @param {number} size @param {string} family @param {string} fill */
 	const text = (lines, x, y, lineHeight, size, family, fill) =>
 		lines
 			.map(
