@@ -36,8 +36,8 @@ const images = photographyData[city as string] ?? [];
 							>
 								<img
 									src={image.url}
-									srcset={image.srcset.replaceAll('w_800', 'w_600')}
-									sizes="(max-width: 640px) 100vw, 50vw"
+									srcset={image.srcset}
+									sizes="(min-width: 648px) 290px, (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 48px)"
 									alt={`Photo from ${city}`}
 									style={`aspect-ratio: ${image.aspectRatio}`}
 									class="h-auto w-full rounded-sm border border-bd object-cover transition-opacity hover:opacity-90"
