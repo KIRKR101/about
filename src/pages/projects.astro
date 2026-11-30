@@ -372,24 +372,27 @@ if (Astro.locals.prefersMarkdown) {
 	}
 
 	async function fetchContributions(year: number) {
+		currentFetch?.abort();
+		currentFetch = null;
 		if (contributionsCache[year]) {
 			renderGraph(contributionsCache[year], year);
 			return;
 		}
 
 		renderGraph(null, year);
-		currentFetch?.abort();
 		currentFetch = new AbortController();
 		const signal = currentFetch.signal;
 
 		try {
 			const url = year !== currentYear ? `${GITHUB_API_BASE}/?year=${year}` : `${GITHUB_API_BASE}/`;
 			const res = await fetch(url, { signal });
+			if (signal.aborted) return;
 			if (!res.ok) {
 				renderError(year);
 				return;
 			}
 			const data = await res.json();
+			if (signal.aborted) return;
 			if (!data.contributions) {
 				renderError(year);
 				return;
@@ -398,7 +401,7 @@ if (Astro.locals.prefersMarkdown) {
 			saveCache(contributionsCache);
 			renderGraph(data.contributions, year);
 		} catch (e) {
-			if (e instanceof DOMException && e.name === 'AbortError') return;
+			if (signal.aborted) return;
 			console.error('Error fetching contributions:', e);
 			renderError(year);
 		}
