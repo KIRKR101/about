@@ -94,6 +94,25 @@ import { SITE_EMAIL } from '../lib/site';
 </footer>
 
 <script>
+	const footer = document.querySelector('main footer') as HTMLElement | null;
+	if (footer) {
+		let offset = 0;
+		const positionFooter = () => {
+			const originalBottom = footer.getBoundingClientRect().bottom + window.scrollY - offset;
+			offset = Math.max(0, window.innerHeight - originalBottom - 24);
+			footer.style.translate = `0 ${offset}px`;
+		};
+
+		const observer = new ResizeObserver(positionFooter);
+		for (let element: HTMLElement | null = footer; element; element = element.parentElement) {
+			observer.observe(element);
+		}
+		window.addEventListener('resize', positionFooter);
+		positionFooter();
+	}
+</script>
+
+<script>
 	function initTheme() {
 		const btn = document.querySelector('[data-theme-toggle]');
 		if (!btn) return;

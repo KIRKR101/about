@@ -53,7 +53,9 @@ const formatDate = (date: string) =>
 				</p>
 			</section>
 			<section class="py-4">
-				<div class="flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5">
+				<div
+					class="mb-1 flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5"
+				>
 					<h2 class="font-serif text-[20px] leading-none text-ink-90 italic">Writings</h2>
 					<a
 						href="/writings"
@@ -84,7 +86,7 @@ const formatDate = (date: string) =>
 						writings.map((writing) => (
 							<a
 								href={`/writing/${writing.id}`}
-								class="group flex w-full flex-col rounded-sm border-b border-bd/40 py-2.5 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
+								class="group flex w-full flex-col rounded-sm py-2 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
 							>
 								<div class="flex w-full items-baseline justify-between gap-4">
 									<div class="min-w-0 sm:flex sm:items-baseline">
@@ -115,8 +117,10 @@ const formatDate = (date: string) =>
 				</div>
 			</section>
 
-			<section class="pt-4 pb-2">
-				<div class="flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5">
+			<section class="pt-4 pb-2.5">
+				<div
+					class="mb-1 flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1.5"
+				>
 					<h2 class="font-serif text-[20px] leading-none text-ink-90 italic">Projects</h2>
 					<a
 						href="/projects"
@@ -147,7 +151,7 @@ const formatDate = (date: string) =>
 						recentProjects.map((project) => (
 							<a
 								href={`/project/${project.id}`}
-								class="group flex w-full flex-col rounded-sm border-b border-bd/40 py-2.5 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
+								class="group flex w-full flex-col rounded-sm py-2 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
 							>
 								<div class="flex w-full items-baseline justify-between gap-4">
 									<div class="min-w-0 sm:flex sm:items-baseline">
