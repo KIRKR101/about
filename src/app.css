@@ -227,7 +227,7 @@ pre::-webkit-scrollbar-corner {
 	.prose {
 		color: var(--color-ink-90);
 		font-family: var(--font-serif);
-		font-size: 1.0625rem;
+		font-size: 1.05rem;
 		line-height: 1.8;
 	}
 
