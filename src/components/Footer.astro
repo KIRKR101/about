@@ -1,8 +1,14 @@
 ---
 import { SITE_EMAIL } from '../lib/site';
+
+interface Props {
+	flow?: boolean;
+}
+
+const { flow = false } = Astro.props;
 ---
 
-<footer class="pt-8">
+<footer class:list={[flow ? 'pt-4' : 'pt-8']} data-flow-footer={flow || undefined}>
 	<div class="mb-4 h-px bg-bd"></div>
 	<div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-[12px]">
 		<a
@@ -94,7 +100,7 @@ import { SITE_EMAIL } from '../lib/site';
 </footer>
 
 <script>
-	const footer = document.querySelector('main footer') as HTMLElement | null;
+	const footer = document.querySelector('main footer:not([data-flow-footer])') as HTMLElement | null;
 	if (footer) {
 		let offset = 0;
 		const positionFooter = () => {
