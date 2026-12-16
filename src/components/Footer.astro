@@ -100,7 +100,9 @@ const { flow = false } = Astro.props;
 </footer>
 
 <script>
-	const footer = document.querySelector('main footer:not([data-flow-footer])') as HTMLElement | null;
+	const footer = document.querySelector(
+		'main footer:not([data-flow-footer])'
+	) as HTMLElement | null;
 	if (footer) {
 		let offset = 0;
 		const positionFooter = () => {
