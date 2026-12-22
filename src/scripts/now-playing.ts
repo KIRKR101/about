@@ -222,10 +222,7 @@ function updateTrack() {
 	}
 
 	root.dataset['state'] = track.isPlaying ? 'playing' : 'paused';
-	if (status)
-		status.textContent = track.isPlaying
-			? 'I am currently listening to'
-			: 'The last song I listened to was';
+	if (status) status.textContent = track.isPlaying ? 'Listening to' : 'Last played';
 
 	setLink(title, track.title, track.url ?? undefined);
 	setLink(artist, track.artist, track.artistUrl ?? undefined);

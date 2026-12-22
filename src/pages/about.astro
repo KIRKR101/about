@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import NowPlaying from '../components/NowPlaying.astro';
 ---
 
 <Layout title={`About`} description="About this site and its author.">
@@ -10,12 +11,15 @@ import Footer from '../components/Footer.astro';
 		>
 			<h1 class="sr-only">About</h1>
 			<p>
-				I have long been fascinated by computers and their inner workings. I have built several
-				machines of my own, administered various servers and VPSs, and used Linux since the age of
-				about 11. I largely suspect this fascination stems from an interest in how things work and
-				why they were designed as they were. Books such as <em>The Computer and the Brain</em> by John
-				von Neumann and <em>Computation: Finite and Infinite Machines</em> by Marvin Minsky really developed
-				this, in that they raise interesting and lasting questions on the nature of computation itself.
+				I'm Theo, a Computer Engineering student at Warwick. I enjoy software, especially systems
+				programming and web projects, and have long been fascinated by computers and their inner
+				workings. I have built several machines of my own, administered various servers and VPSs,
+				and used Linux since the age of about 11. I largely suspect this fascination stems from an
+				interest in how things work and why they were designed as they were. Books such as <em
+					>The Computer and the Brain</em
+				> by John von Neumann and <em>Computation: Finite and Infinite Machines</em> by Marvin Minsky
+				really developed this, in that they raise interesting and lasting questions on the nature of
+				computation itself.
 			</p>
 			<p class="mt-5">
 				Beside my studies, I’m a fan of history, particularly the <a
@@ -43,6 +47,7 @@ import Footer from '../components/Footer.astro';
 				>, too, because I thoroughly despise systems that work against the people they are meant to
 				serve.
 			</p>
+			<p class="mt-5"><NowPlaying />.</p>
 		</div>
 		<figure class="mt-10 w-full max-w-[700px]">
 			<img

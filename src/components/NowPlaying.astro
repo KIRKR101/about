@@ -6,11 +6,9 @@
 ---
 
 <span aria-label="Now playing" data-now-playing data-state="loading">
-	<span data-track-skeleton aria-hidden="true"
-		>I am currently listening to a song, loading the title and artist…</span
-	>
+	<span data-track-skeleton aria-hidden="true" class="text-ink-40">Loading music…</span>
 	<span data-track-content class="hidden" aria-live="polite" aria-atomic="true">
-		<span data-track-status-text>I am currently listening to</span>
+		<span data-track-status-text class="text-ink-40">Listening to</span>
 		{' '}
 		<span
 			data-track-hover-trigger
@@ -96,10 +94,7 @@
 			};
 			root.setAttribute('data-state', track.isPlaying ? 'playing' : 'paused');
 			const status = root.querySelector('[data-track-status-text]');
-			if (status)
-				status.textContent = track.isPlaying
-					? 'I am currently listening to'
-					: 'The last song I listened to was';
+			if (status) status.textContent = track.isPlaying ? 'Listening to' : 'Last played';
 			setText('[data-track-title]', track.title, track.url);
 			setText('[data-track-artist]', track.artist, track.artistUrl);
 			setText('[data-hover-title]', track.title, null);

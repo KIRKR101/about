@@ -1,7 +1,7 @@
 // Helpers to generate markdown for content-negotiation.
 // Each page imports its helper and returns Response when Astro.locals.prefersMarkdown.
 
-import { SITE_DOMAIN, SITE_URL } from './site';
+import { SITE_URL } from './site';
 import { projectActivity } from './projects-data';
 
 export function indexMarkdown(
@@ -15,9 +15,9 @@ export function indexMarkdown(
 		ongoing?: boolean;
 	}[]
 ): string {
-	return `# ${SITE_DOMAIN}
+	return `# Theo Kirk
 
-I'm a first year CompE student at Warwick. I enjoy C and TypeScript, and web tech more generally; this site is built on Astro. I'm also interested in politics, philosophy, economics, photography, and art — particularly Dutch.
+Computer Engineering student at Warwick.
 
 About / Photos / Art: ${SITE_URL}/about, ${SITE_URL}/photography, ${SITE_URL}/art
 
