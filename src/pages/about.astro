@@ -4,10 +4,12 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout title={`About`} description="About this site and its author.">
-	<div class="flex min-h-[calc(100dvh-4rem)] flex-col items-center px-6 py-6 md:py-16">
-		<div class="w-full max-w-[600px]">
+	<div class="flex min-h-[calc(100dvh-4rem)] flex-col px-4 pt-8 pb-8 font-mono md:px-8">
+		<div
+			class="w-full max-w-[700px] font-reading text-[17px] leading-[1.65] text-ink-80 sm:text-[18px]"
+		>
 			<h1 class="sr-only">About</h1>
-			<p class="mt-5 font-reading text-[15px] leading-[1.8] text-ink-80">
+			<p>
 				I have long been fascinated by computers and their inner workings. I have built several
 				machines of my own, administered various servers and VPSs, and used Linux since the age of
 				about 11. I largely suspect this fascination stems from an interest in how things work and
@@ -15,7 +17,7 @@ import Footer from '../components/Footer.astro';
 				von Neumann and <em>Computation: Finite and Infinite Machines</em> by Marvin Minsky really developed
 				this, in that they raise interesting and lasting questions on the nature of computation itself.
 			</p>
-			<p class="mt-5 font-reading text-[15px] leading-[1.8] text-ink-80">
+			<p class="mt-5">
 				Beside my studies, I’m a fan of history, particularly the <a
 					href="/writing/de-hooch-vermeer"
 					class="bg-ink/10 px-[0.2em] no-underline hover:bg-ink/30">Dutch Golden Age painters</a
@@ -27,14 +29,14 @@ import Footer from '../components/Footer.astro';
 				articles and monographs along the way. In a similar vein for my appreciation of the visual
 				arts, I’m fond of cartography, or any good information graphic for that matter.
 			</p>
-			<p class="mt-5 font-reading text-[15px] leading-[1.8] text-ink-80">
+			<p class="mt-5">
 				I read mostly the classics, and even more so the works of postwar Japan, such as Mishima,
 				Seichō Matsumoto, or Murakami. I’m nowhere near as knowledgeable in <a
 					href="/writing/philosophical-credo"
 					class="bg-ink/10 px-[0.2em] no-underline hover:bg-ink/30">philosophy</a
 				> as I’d like to be, but I’ve read Sartre, Nietzsche, Voltaire, Mill, Hume, and the like.
 			</p>
-			<p class="mt-5 font-reading text-[15px] leading-[1.8] text-ink-80">
+			<p class="mt-5">
 				I care about <a
 					href="/writing/rent-control"
 					class="bg-ink/10 px-[0.2em] no-underline hover:bg-ink/30">politics</a
@@ -42,7 +44,7 @@ import Footer from '../components/Footer.astro';
 				serve.
 			</p>
 		</div>
-		<figure class="mt-10 w-full max-w-[600px]">
+		<figure class="mt-10 w-full max-w-[700px]">
 			<img
 				src="https://iiif.micr.io/JpMwf/full/1200,/0/default.webp"
 				alt="Still Life with Books, by Jan Davidsz. de Heem"
@@ -51,12 +53,12 @@ import Footer from '../components/Footer.astro';
 				loading="lazy"
 				class="aspect-[5784/3703] h-auto w-full rounded-sm"
 			/>
-			<figcaption class="mt-5 text-center font-sans text-[13px] leading-relaxed text-ink-80">
+			<figcaption class="mt-3 text-[13px] leading-relaxed text-ink-40">
 				Jan Davidsz. de Heem – Still Life with Books, c. 1628
 			</figcaption>
 		</figure>
-		<div class="w-full max-w-[600px]">
-			<Footer />
+		<div class="w-full max-w-[500px]">
+			<Footer flow />
 		</div>
 	</div>
 </Layout>

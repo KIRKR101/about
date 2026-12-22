@@ -100,67 +100,69 @@ function formatDate(dateString: string) {
 			ogType="article"
 			noindex={entry.data.unlisted}
 		>
-			<div class="flex min-h-0 flex-col items-center px-6 pt-10 pb-8 font-sans md:pt-14">
-				<div class="w-full max-w-[600px]">
-					<header class="mb-12">
-						<h1 class="font-mono text-[34px] leading-[1.4] font-normal text-balance text-ink-80">
-							{longTitle || title}
-						</h1>
-						<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[13px] text-ink-40">
-							{date && <time datetime={date}>{formatDate(date)}</time>}
-							<span>{readingMinutes} minute read</span>
-						</div>
-					</header>
-
-					<article data-writing-article class="prose max-w-none" set:html={htmlContent} />
-					<div class="mt-16">
-						<Footer flow />
+			<div class="min-h-0 px-4 pt-8 pb-8 font-mono md:px-8">
+				<header class="mb-10 w-full max-w-[700px] lg:max-w-[min(700px,calc(100%-18rem))]">
+					<h1 class="text-[20px] leading-[1.4] font-normal text-balance text-ink sm:text-[22px]">
+						{longTitle || title}
+					</h1>
+					<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[13px] text-ink-40">
+						{date && <time datetime={date}>{formatDate(date)}</time>}
+						<span>{readingMinutes} minute read</span>
 					</div>
+				</header>
 
-					{/* Lightbox for prose images (single shared overlay; JS toggles data-open) */}
-					<div
-						data-writing-lightbox
-						class="ease-out-soft invisible fixed inset-0 z-60 flex scale-[0.98] bg-[#0b0b0b]/95 opacity-0 transition-[opacity,visibility,scale] duration-100 outline-none select-none data-[open]:visible data-[open]:scale-100 data-[open]:opacity-100 motion-reduce:transition-none"
-						role="dialog"
-						aria-modal="true"
-						aria-label="Image viewer"
-						tabindex="-1"
-					>
-						<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.04),transparent_60%)]" />
-						<button
-							type="button"
-							data-writing-lightbox-close
-							class="absolute top-4 right-4 z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-[background-color,opacity,scale] duration-100 ease-out hover:bg-white/10 focus-visible:outline-white/60 active:scale-95 md:top-6 md:right-6 md:h-11 md:w-11"
-							aria-label="Close lightbox"
+				<div class="flex flex-col lg:flex-row lg:items-start lg:gap-16">
+					<div class="w-full max-w-[700px] min-w-0">
+						<article data-writing-article class="prose max-w-none" set:html={htmlContent} />
+						<div class="mt-16">
+							<Footer flow />
+						</div>
+
+						{/* Lightbox for prose images (single shared overlay; JS toggles data-open) */}
+						<div
+							data-writing-lightbox
+							class="ease-out-soft invisible fixed inset-0 z-60 flex scale-[0.98] bg-[#0b0b0b]/95 opacity-0 transition-[opacity,visibility,scale] duration-100 outline-none select-none data-[open]:visible data-[open]:scale-100 data-[open]:opacity-100 motion-reduce:transition-none"
+							role="dialog"
+							aria-modal="true"
+							aria-label="Image viewer"
+							tabindex="-1"
 						>
-							<svg
-								class="h-5 w-5"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.5"
+							<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.04),transparent_60%)]" />
+							<button
+								type="button"
+								data-writing-lightbox-close
+								class="absolute top-4 right-4 z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-[background-color,opacity,scale] duration-100 ease-out hover:bg-white/10 focus-visible:outline-white/60 active:scale-95 md:top-6 md:right-6 md:h-11 md:w-11"
+								aria-label="Close lightbox"
 							>
-								<path d="M18 6L6 18M6 6l12 12" />
-							</svg>
-						</button>
-						<div class="absolute inset-x-1 top-2 bottom-2 flex [touch-action:pinch-zoom] items-center justify-center">
-							<img
-								data-writing-lightbox-image
-								src=""
-								alt=""
-								class="max-h-full max-w-full object-contain"
-								draggable="false"
+								<svg
+									class="h-5 w-5"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+								>
+									<path d="M18 6L6 18M6 6l12 12" />
+								</svg>
+							</button>
+							<div class="absolute inset-x-1 top-2 bottom-2 flex [touch-action:pinch-zoom] items-center justify-center">
+								<img
+									data-writing-lightbox-image
+									src=""
+									alt=""
+									class="max-h-full max-w-full object-contain"
+									draggable="false"
+								/>
+							</div>
+							<div
+								data-writing-lightbox-caption
+								class="pointer-events-none absolute inset-x-6 bottom-6 text-center font-sans text-[13px] leading-relaxed text-white/70 empty:hidden"
 							/>
 						</div>
-						<div
-							data-writing-lightbox-caption
-							class="pointer-events-none absolute inset-x-6 bottom-6 text-center font-sans text-[13px] leading-relaxed text-white/70 empty:hidden"
-						/>
 					</div>
+					<aside class="sticky top-8 hidden w-56 shrink-0 lg:block">
+						<TableOfContents headings={headings} levels={3} />
+					</aside>
 				</div>
-				<aside class="fixed top-32 right-8 hidden w-52 2xl:block">
-					<TableOfContents headings={headings} levels={3} />
-				</aside>
 			</div>
 		</Layout>
 	)

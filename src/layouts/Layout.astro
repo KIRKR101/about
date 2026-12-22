@@ -44,6 +44,7 @@ const canonicalImageAlt = ogImage
 
 const pathname = Astro.url.pathname;
 const segments = pathname.split('/').filter(Boolean);
+const isProsePage = segments[0] === 'writing' || pathname === '/about';
 const backHref =
 	segments[0] === 'writing'
 		? '/#writings'
@@ -117,7 +118,12 @@ const backHref =
 		<div class="flex min-h-dvh flex-col bg-bg text-ink antialiased">
 			{
 				pathname !== '/' && (
-					<div class="mx-auto w-[calc(100%-3rem)] max-w-[600px] pt-5">
+					<div
+						class:list={[
+							'pt-5',
+							isProsePage ? 'px-4 md:px-8' : 'mx-auto w-[calc(100%-3rem)] max-w-[600px]'
+						]}
+					>
 						<a
 							href={backHref}
 							class="bg-ink/10 px-[0.2em] font-mono text-[16px] text-ink-70 no-underline hover:bg-ink/30"
