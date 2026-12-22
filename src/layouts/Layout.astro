@@ -121,7 +121,9 @@ const backHref =
 					<div
 						class:list={[
 							'pt-5',
-							isProsePage ? 'px-4 md:px-8' : 'mx-auto w-[calc(100%-3rem)] max-w-[600px]'
+							isProsePage
+								? 'mx-auto w-full max-w-[calc(64ch+2rem)] px-4 font-mono md:max-w-[calc(64ch+4rem)] md:px-8'
+								: 'mx-auto w-[calc(100%-3rem)] max-w-[500px]'
 						]}
 					>
 						<a

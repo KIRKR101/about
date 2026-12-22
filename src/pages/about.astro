@@ -5,10 +5,10 @@ import NowPlaying from '../components/NowPlaying.astro';
 ---
 
 <Layout title={`About`} description="About this site and its author.">
-	<div class="flex min-h-[calc(100dvh-4rem)] flex-col px-4 pt-8 pb-8 font-mono md:px-8">
-		<div
-			class="w-full max-w-[700px] font-reading text-[17px] leading-[1.65] text-ink-80 sm:text-[18px]"
-		>
+	<div
+		class="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[calc(64ch+2rem)] flex-col px-4 pt-8 pb-8 font-mono md:max-w-[calc(64ch+4rem)] md:px-8"
+	>
+		<div class="w-full font-reading text-[16px] leading-[1.65] text-ink-80 sm:text-[17px]">
 			<h1 class="sr-only">About</h1>
 			<p>
 				I'm Theo, a Computer Engineering student at Warwick. I enjoy software, especially systems
@@ -49,7 +49,7 @@ import NowPlaying from '../components/NowPlaying.astro';
 			</p>
 			<p class="mt-5"><NowPlaying />.</p>
 		</div>
-		<figure class="mt-10 w-full max-w-[700px]">
+		<figure class="mt-10 w-full">
 			<img
 				src="https://iiif.micr.io/JpMwf/full/1200,/0/default.webp"
 				alt="Still Life with Books, by Jan Davidsz. de Heem"
@@ -62,7 +62,7 @@ import NowPlaying from '../components/NowPlaying.astro';
 				Jan Davidsz. de Heem – Still Life with Books, c. 1628
 			</figcaption>
 		</figure>
-		<div class="w-full max-w-[500px]">
+		<div class="w-full">
 			<Footer flow />
 		</div>
 	</div>

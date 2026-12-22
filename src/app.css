@@ -226,14 +226,14 @@ pre::-webkit-scrollbar-corner {
 	.prose {
 		color: var(--color-ink-80);
 		font-family: var(--font-reading);
-		font-size: 17px;
+		font-size: 16px;
 		line-height: 1.65;
 		overflow-wrap: break-word;
 	}
 
 	@media (min-width: 640px) {
 		.prose {
-			font-size: 18px;
+			font-size: 17px;
 		}
 	}
 
