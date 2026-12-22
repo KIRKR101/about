@@ -1,6 +1,5 @@
 ---
 import '../app.css';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_TITLE, SITE_URL } from '../lib/site';
 
 interface Props {
@@ -13,6 +12,7 @@ interface Props {
 	ogImage?: string;
 	/** Alt text for the OG image; defaults to the page title when a custom card is supplied. */
 	ogImageAlt?: string;
+	noindex?: boolean;
 }
 
 const {
@@ -22,11 +22,11 @@ const {
 	ogDescription,
 	ogType = 'website',
 	ogImage,
-	ogImageAlt
+	ogImageAlt,
+	noindex = false
 } = Astro.props;
 
-// `title` is the page's own name (e.g. "Writings"), used as-is for the
-// breadcrumb. The tab/OG title composes the site name centrally so pages never
+// The tab/OG title composes the site name centrally so pages never
 // bake it into their titles. A title equal to SITE_TITLE is the homepage and
 // stays unsuffixed.
 const tabTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
@@ -43,8 +43,13 @@ const canonicalImageAlt = ogImage
 	: (ogImageAlt ?? 'Sketch of Landscape with Person on a Path by Anton Mauve');
 
 const pathname = Astro.url.pathname;
-const showBreadcrumbs = pathname !== '/';
-const breadcrumbWidth = 'max-w-[600px]';
+const segments = pathname.split('/').filter(Boolean);
+const backHref =
+	segments[0] === 'writing'
+		? '/#writings'
+		: segments.length > 1
+			? `/${segments.slice(0, -1).join('/')}`
+			: '/';
 ---
 
 <!doctype html>
@@ -55,20 +60,21 @@ const breadcrumbWidth = 'max-w-[600px]';
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<link
 			rel="preload"
-			href="/fonts/geist/geist-latin.woff2"
+			href="/fonts/geist-mono/geist-mono-latin.woff2"
 			as="font"
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
 		<link
 			rel="preload"
-			href="/fonts/source-serif-4/latin-normal.woff2"
+			href="/fonts/geist/geist-latin.woff2"
 			as="font"
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
 		<title>{tabTitle}</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonicalURL} />
 		<meta property="og:title" content={canonicalTitle} />
 		<meta property="og:description" content={canonicalDesc} />
@@ -110,9 +116,14 @@ const breadcrumbWidth = 'max-w-[600px]';
 		</a>
 		<div class="flex min-h-dvh flex-col bg-bg text-ink antialiased">
 			{
-				showBreadcrumbs && (
-					<div class:list={['mx-auto w-[calc(100%-3rem)] pt-5', breadcrumbWidth]}>
-						<Breadcrumbs pathname={pathname} title={title} />
+				pathname !== '/' && (
+					<div class="mx-auto w-[calc(100%-3rem)] max-w-[600px] pt-5">
+						<a
+							href={backHref}
+							class="bg-ink/10 px-[0.2em] font-mono text-[16px] text-ink-70 no-underline hover:bg-ink/30"
+						>
+							back
+						</a>
 					</div>
 				)
 			}

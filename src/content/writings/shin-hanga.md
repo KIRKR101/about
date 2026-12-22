@@ -1,4 +1,5 @@
 ---
+unlisted: true
 title: 'Shin-hanga'
 longTitle: 'Shin-hanga & Japanese new prints'
 date: '2026-09-01'

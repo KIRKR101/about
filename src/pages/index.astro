@@ -3,184 +3,109 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import NowPlaying from '../components/NowPlaying.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { projects } from '../lib/projects-data';
+import { projectActivity, projects } from '../lib/projects-data';
 import { indexMarkdown } from '../lib/markdown-helpers';
 import { SITE_TITLE } from '../lib/site';
 // @ts-ignore - used by the content-negotiation branch below
 void indexMarkdown;
 
+type RecentWriting = { id: string; title: string; date: string };
+const writings: RecentWriting[] = (await getCollection('writings'))
+	.filter((entry: CollectionEntry<'writings'>) => !entry.data.unlisted)
+	.map((entry: CollectionEntry<'writings'>) => ({
+		id: entry.id,
+		title: entry.data.title,
+		date: entry.data.date
+	}))
+	.sort(
+		(a: RecentWriting, b: RecentWriting) => new Date(b.date).getTime() - new Date(a.date).getTime()
+	);
+const recentProjects = projects;
 if (Astro.locals.prefersMarkdown) {
-	return new Response(indexMarkdown(), {
+	return new Response(indexMarkdown(writings, projects), {
 		status: 200,
 		headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept' }
 	});
 }
-
-type RecentWriting = { id: string; title: string; date: string; snippet?: string };
-const writings: RecentWriting[] = (await getCollection('writings'))
-	.map((entry: CollectionEntry<'writings'>) => ({
-		id: entry.id,
-		title: entry.data.title,
-		date: entry.data.date,
-		snippet: entry.data.snippet
-	}))
-	.sort(
-		(a: RecentWriting, b: RecentWriting) => new Date(b.date).getTime() - new Date(a.date).getTime()
-	)
-	.slice(0, 5);
-const recentProjects = projects.slice(0, 5);
 const formatDate = (date: string) =>
-	new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+	new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
 		.formatToParts(new Date(date))
 		.map(({ type, value }) => (type === 'month' ? value.slice(0, 3) : value))
 		.join('');
 ---
 
 <Layout title={SITE_TITLE} description="Writing on computer engineering, and other interests.">
-	<div class="relative flex min-h-dvh flex-col items-center justify-center px-6 py-8 md:py-16">
-		<div class="relative z-10 w-full max-w-[600px]">
+	<div class="relative flex min-h-dvh flex-col px-4 py-4 font-mono md:px-8 md:py-8">
+		<div class="relative z-10 flex w-full grow flex-col">
 			<h1 class="sr-only">Theo Kirk</h1>
-			<section class="pb-5">
-				<p class="max-w-none font-sans text-[15px] leading-[1.7] text-ink-80 sm:text-[16px]">
+			<section class="max-w-[80ch] pt-4 pb-12">
+				<p class="max-w-none text-[15px] leading-[1.5] text-ink-80 sm:text-[16px]">
 					I'm <a
 						href="/about"
-						class="underline decoration-ink/25 underline-offset-2 transition-colors hover:decoration-ink"
+						class="bg-ink/10 px-[0.2em] no-underline transition-colors duration-75 hover:bg-ink/30 motion-reduce:transition-none"
 						>Theo</a
 					>, a Computer Engineering student at Warwick. I enjoy software, especially systems
 					programming and web projects. My other interests include philosophy, politics and art
 					history. I'm drawn to Dutch painting, both in books and in person.
 				</p>
-				<p class="mt-1.5 max-w-none font-sans text-[15px] leading-[1.7] text-ink-80 sm:text-[16px]">
+				<p class="mt-1.5 max-w-none text-[15px] leading-[1.5] text-ink-80 sm:text-[16px]">
 					<NowPlaying />.
 				</p>
 			</section>
-			<section class="py-4">
-				<div class="mb-1 flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1">
-					<h2 class="font-serif text-[20px] leading-none text-ink-90">Writings</h2>
-					<a
-						href="/writings"
-						aria-label="View all writings"
-						class="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] leading-none tracking-wider text-ink-70 uppercase transition-colors duration-100 hover:text-ink"
-					>
-						View all
-						<svg
-							width="10"
-							height="10"
-							viewBox="0 0 16 16"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-							aria-hidden="true"
-							class="text-ink-30"
-						>
-							<path
-								d="M12 10V4m0 0H6m6 0l-7.833 7.833"
-								stroke="currentColor"
-								stroke-width="1"
-								stroke-linecap="round"
-								stroke-linejoin="round"></path>
-						</svg>
-					</a>
+			<section id="writings" class="max-w-[500px] pb-10">
+				<div class="mb-5">
+					<h2 class="text-[15px] font-normal text-ink">Writings</h2>
 				</div>
 				<div class="flex flex-col">
 					{
 						writings.map((writing) => (
 							<a
 								href={`/writing/${writing.id}`}
-								class="group flex w-full flex-col rounded-sm py-2 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
+								class="group flex w-full flex-col py-0.5 no-underline"
 							>
 								<div class="flex w-full items-baseline justify-between gap-4">
 									<div class="min-w-0 sm:flex sm:items-baseline">
-										<span class="font-sans text-[14px] text-ink-80 transition-colors duration-100 group-hover:text-ink hover:underline hover:decoration-ink/70 hover:underline-offset-2">
+										<span class="bg-ink/10 px-[0.2em] text-[15px] text-ink group-hover:bg-ink/30">
 											{writing.title}
 										</span>
-										{writing.snippet && (
-											<>
-												<span class="mx-1.5 hidden text-ink-50 sm:inline">-</span>
-												<span class="hidden truncate font-sans text-[13px] text-ink-70 sm:inline">
-													{writing.snippet}
-												</span>
-											</>
-										)}
 									</div>
-									<span class="shrink-0 font-mono text-[10px] tracking-wider text-ink-50 uppercase">
+									<span class="shrink-0 text-[15px] text-ink-40 tabular-nums">
 										{formatDate(writing.date)}
 									</span>
 								</div>
-								{writing.snippet && (
-									<span class="mt-1 line-clamp-2 font-sans text-[12px] leading-relaxed text-ink-70 sm:hidden">
-										{writing.snippet}
-									</span>
-								)}
 							</a>
 						))
 					}
 				</div>
 			</section>
 
-			<section class="pt-4 pb-2.5">
-				<div class="mb-1 flex items-baseline justify-between border-b border-bd/80 pb-2.5 sm:px-1">
-					<h2 class="font-serif text-[20px] leading-none text-ink-90">Projects</h2>
-					<a
-						href="/projects"
-						aria-label="View all projects"
-						class="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] leading-none tracking-wider text-ink-70 uppercase transition-colors duration-100 hover:text-ink"
-					>
-						View all
-						<svg
-							width="10"
-							height="10"
-							viewBox="0 0 16 16"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-							aria-hidden="true"
-							class="text-ink-30"
-						>
-							<path
-								d="M12 10V4m0 0H6m6 0l-7.833 7.833"
-								stroke="currentColor"
-								stroke-width="1"
-								stroke-linecap="round"
-								stroke-linejoin="round"></path>
-						</svg>
-					</a>
+			<section id="projects" class="max-w-[500px] pb-8">
+				<div class="mb-5">
+					<h2 class="text-[15px] font-normal text-ink">Projects</h2>
 				</div>
 				<div class="flex flex-col">
 					{
 						recentProjects.map((project) => (
-							<a
-								href={`/project/${project.id}`}
-								class="group flex w-full flex-col rounded-sm py-2 no-underline transition-colors duration-100 ease-out last:border-0 hover:bg-ink/2 hover:duration-0 sm:px-1.5"
-							>
+							<a href={project.github} class="group flex w-full flex-col py-0.5 no-underline">
 								<div class="flex w-full items-baseline justify-between gap-4">
 									<div class="min-w-0 sm:flex sm:items-baseline">
-										<span class="font-sans text-[14px] text-ink-80 transition-colors duration-100 group-hover:text-ink hover:underline hover:decoration-ink/70 hover:underline-offset-2">
+										<span class="bg-ink/10 px-[0.2em] text-[15px] text-ink group-hover:bg-ink/30">
 											{project.title}
 										</span>
-										{project.shortDescription && (
-											<>
-												<span class="mx-1.5 hidden text-ink-50 sm:inline">-</span>
-												<span class="hidden truncate font-sans text-[13px] text-ink-70 sm:inline">
-													{project.shortDescription}
-												</span>
-											</>
-										)}
 									</div>
-									<span class="shrink-0 font-mono text-[10px] tracking-wider text-ink-50 uppercase">
-										{project.firstCommit}
+									<span class="shrink-0 text-[15px] text-ink-40 tabular-nums">
+										{projectActivity(project)}
 									</span>
 								</div>
-								{project.shortDescription && (
-									<span class="mt-2 line-clamp-2 font-sans text-[12px] leading-relaxed text-ink-70 sm:hidden">
-										{project.shortDescription}
-									</span>
-								)}
 							</a>
 						))
 					}
 				</div>
 			</section>
 
-			<Footer flow />
+			<div class="mt-auto max-w-[500px]">
+				<Footer flow />
+			</div>
 		</div>
 	</div>
 </Layout>

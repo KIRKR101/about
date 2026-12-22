@@ -82,25 +82,17 @@ function renderSvg(title, description = '') {
 		<rect width="${width}" height="${height}" fill="#fafaf9"/>
 		<rect x="28" y="28" width="${width - 56}" height="${height - 56}" fill="none" stroke="rgba(16,16,16,.14)"/>
 		<text x="88" y="118" font-family="Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="5" fill="rgba(16,16,16,.55)">${escapeXml(SITE_DOMAIN.toUpperCase())}</text>
-		${text(titleLines, 88, titleTop, titleLineHeight, titleSize, "Georgia, 'Times New Roman', serif", '#101010')}
+		${text(titleLines, 88, titleTop, titleLineHeight, titleSize, 'Arial, sans-serif', '#101010')}
 		${text(descriptionLines, 88, descriptionTop + 28, 40, 26, 'Arial, sans-serif', 'rgba(16,16,16,.62)')}
 	</svg>`;
 }
 
 const writings = await readCollection('writings');
-const projects = await readCollection('projects');
-const cards = [
-	...writings.map(({ id, data }) => ({
-		path: `writing/${id}.webp`,
-		title: data.longTitle ?? data.title,
-		description: data.snippet ?? ''
-	})),
-	...projects.map(({ id, data }) => ({
-		path: `project/${id}.webp`,
-		title: data.title,
-		description: data.description ?? ''
-	}))
-];
+const cards = writings.map(({ id, data }) => ({
+	path: `writing/${id}.webp`,
+	title: data.longTitle ?? data.title,
+	description: data.snippet ?? ''
+}));
 
 await rm(outputDir, { recursive: true, force: true });
 await Promise.all(
@@ -114,4 +106,4 @@ await Promise.all(
 	})
 );
 
-console.log(`Generated ${cards.length} writing and project social cards in static/social/`);
+console.log(`Generated ${cards.length} writing social cards in static/social/`);
