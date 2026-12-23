@@ -8,7 +8,7 @@ interface Props {
 const { flow = false } = Astro.props;
 ---
 
-<footer class="pt-8 font-mono text-[13px]" data-flow-footer={flow || undefined}>
+<footer class="pt-8 font-mono text-[13px] lowercase" data-flow-footer={flow || undefined}>
 	<nav aria-label="Footer" class="flex flex-wrap items-center gap-x-4 gap-y-3">
 		<a href="/about" class="bg-ink/10 px-[0.2em] text-ink no-underline hover:bg-ink/30">About</a>
 		<a
@@ -26,8 +26,8 @@ const { flow = false } = Astro.props;
 			class="cursor-pointer bg-ink/10 px-[0.2em] text-ink hover:bg-ink/30"
 			data-theme-toggle
 		>
-			<span class="dark:hidden">Dark mode</span>
-			<span class="hidden dark:inline">Light mode</span>
+			<span class="lowercase dark:hidden">Dark mode</span>
+			<span class="hidden lowercase dark:inline">Light mode</span>
 		</button>
 	</nav>
 	<p class="mt-4 text-ink-40">© {new Date().getFullYear()} Theo Kirk</p>
