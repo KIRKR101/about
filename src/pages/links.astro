@@ -30,6 +30,12 @@ const groups: LinkGroup[] = [
 				url: 'https://www.gutenberg.org/cache/epub/11045/pg11045.html'
 			},
 			{
+				title: 'The Last Question',
+				author: 'Isaac Asimov',
+				year: 1956,
+				url: 'https://www.ic.unicamp.br/~esther/teaching/2017s1/mc959/%5BAsimov%5DLastQuestion.pdf'
+			},
+			{
 				title: 'Good Old Neon',
 				author: 'David Foster Wallace',
 				year: 2001,
@@ -65,6 +71,18 @@ const groups: LinkGroup[] = [
 				url: 'https://courses.physics.illinois.edu/phys419/sp2021/Gettier.pdf'
 			},
 			{
+				title: 'On the Very Idea of a Conceptual Scheme',
+				author: 'Donald Davidson',
+				year: 1974,
+				url: 'https://eltalondeaquiles.pucp.edu.pe/wp-content/uploads/2015/11/On-the-Very-Idea-of-a-Conceptual-Scheme.pdf'
+			},
+			{
+				title: 'Where Am I?',
+				author: 'Daniel Dennett',
+				year: 1978,
+				url: 'https://pages.ucsd.edu/~rbelew/courses/cogs1_w10/readings/dennett78_where-am-i.pdf'
+			},
+			{
 				title: 'Minds, Brains, and Programs',
 				author: 'John Searle',
 				year: 1980,
@@ -88,6 +106,12 @@ const groups: LinkGroup[] = [
 				url: 'https://cs.mcgill.ca/~dprecup/courses/AI/Materials/turing1950.pdf'
 			},
 			{
+				title: 'The General and Logical Theory of Automata',
+				author: 'John von Neumann',
+				year: 1951,
+				url: 'https://www.vordenker.de/ggphilosophy/jvn_the-general-and-logical-theory-of-automata.pdf'
+			},
+			{
 				title: 'The Humble Programmer',
 				author: 'Edsger W. Dijkstra',
 				year: 1972,
@@ -104,6 +128,12 @@ const groups: LinkGroup[] = [
 				author: 'Ed Nather',
 				year: 1983,
 				url: 'https://users.cs.utah.edu/~elb/folklore/mel.html'
+			},
+			{
+				title: 'The Complexity of Songs',
+				author: 'Donald Knuth',
+				year: 1984,
+				url: 'https://www.cs.bme.hu/~friedl/alg/knuth_song_complexity.pdf'
 			},
 			{
 				title: 'Reflections on Trusting Trust',
@@ -162,6 +192,28 @@ const groups: LinkGroup[] = [
 		]
 	},
 	{
+		heading: 'Science',
+		links: [
+			{
+				title: "There's Plenty of Room at the Bottom",
+				author: 'Richard P. Feynman',
+				year: 1960,
+				url: 'https://calteches.library.caltech.edu/1976/01/1960Bottom.pdf'
+			}
+		]
+	},
+	{
+		heading: 'Economics',
+		links: [
+			{
+				title: 'Economic Possibilities for Our Grandchildren',
+				author: 'John Maynard Keynes',
+				year: 1930,
+				url: 'http://www.econ.yale.edu/smith/econ116a/keynes1.pdf'
+			}
+		]
+	},
+	{
 		heading: 'Painting',
 		links: [
 			{
@@ -214,7 +266,7 @@ const groups: LinkGroup[] = [
 			{
 				title: 'The Voynich Manuscript',
 				author: 'Unknown',
-				year: '15th century',
+				year: '15th c.',
 				url: 'https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript'
 			},
 			{
@@ -222,6 +274,12 @@ const groups: LinkGroup[] = [
 				author: "Mary D'Imperio",
 				year: 1978,
 				url: 'https://www.nsa.gov/portals/75/documents/about/cryptologic-heritage/historical-figures-publications/publications/misc/voynich_manuscript.pdf'
+			},
+			{
+				title: 'David Rumsey Map Collection',
+				author: 'David Rumsey',
+				year: 2000,
+				url: 'https://www.davidrumsey.com/'
 			}
 		]
 	}
@@ -264,7 +322,7 @@ if (Astro.locals.prefersMarkdown) {
 						</div>
 						<div class="flex flex-col">
 							{links.map(({ title, author, year, url }) => (
-								<a href={url} class="group flex w-full flex-col py-1 no-underline">
+								<a href={url} target="_blank" rel="noopener noreferrer" class="group flex w-full flex-col py-1 no-underline">
 									<div class="flex w-full items-baseline justify-between gap-4">
 										<div class="min-w-0 sm:flex sm:items-baseline">
 											<span class="bg-ink/10 px-[0.2em] text-[15px] text-ink group-hover:bg-ink/30">
