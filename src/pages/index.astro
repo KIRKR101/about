@@ -63,7 +63,7 @@ const formatDate = (date: string) =>
 											{writing.title}
 										</span>
 									</div>
-									<span class="shrink-0 text-[15px] text-ink-40 tabular-nums">
+									<span class="shrink-0 text-[14px] text-ink-40 tabular-nums">
 										{formatDate(writing.date)}
 									</span>
 								</div>
@@ -87,8 +87,15 @@ const formatDate = (date: string) =>
 											{project.title}
 										</span>
 									</div>
-									<span class="shrink-0 text-[15px] text-ink-40 tabular-nums">
-										{projectActivity(project)}
+									<span class="shrink-0 text-[14px] text-ink-40 tabular-nums">
+										{projectActivity(project)
+											.split(' – ')
+											.map((part, i) => (
+												<>
+													{i > 0 && <span class="mx-[0.3em]">–</span>}
+													{part}
+												</>
+											))}
 									</span>
 								</div>
 							</a>
