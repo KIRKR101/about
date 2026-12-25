@@ -8,95 +8,30 @@ interface Props {
 const { flow = false } = Astro.props;
 ---
 
-<footer class:list={[flow ? 'pt-4' : 'pt-8']} data-flow-footer={flow || undefined}>
-	<div class="mb-4 h-px bg-bd"></div>
-	<div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-[12px]">
+<footer class="pt-8 font-mono text-[13px] lowercase" data-flow-footer={flow || undefined}>
+	<nav aria-label="Footer" class="flex flex-wrap items-center gap-x-4 gap-y-3">
+		<a href="/about" class="bg-ink/10 px-[0.2em] text-ink no-underline hover:bg-ink/30">About</a>
 		<a
 			href={`mailto:${SITE_EMAIL}`}
-			class="group inline-flex items-center gap-1 text-ink underline decoration-ink/20 underline-offset-2 transition-colors duration-100 hover:decoration-ink"
+			class="bg-ink/10 px-[0.2em] text-ink no-underline hover:bg-ink/30">Email</a
 		>
-			Email
-			<svg
-				width="14"
-				height="14"
-				viewBox="0 0 16 16"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-				aria-hidden="true"
-				class="text-ink-30 group-hover:text-ink-70"
-			>
-				<path
-					d="M12 10V4m0 0H6m6 0l-7.833 7.833"
-					stroke="currentColor"
-					stroke-width="1"
-					stroke-linecap="round"
-					stroke-linejoin="round"></path>
-			</svg>
-		</a>
 		<a
 			href="https://github.com/KIRKR101"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="group inline-flex items-center gap-1 text-ink underline decoration-ink/20 underline-offset-2 transition-colors duration-100 hover:decoration-ink"
+			class="bg-ink/10 px-[0.2em] text-ink no-underline hover:bg-ink/30">GitHub</a
 		>
-			Github
-			<svg
-				width="14"
-				height="14"
-				viewBox="0 0 16 16"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-				aria-hidden="true"
-				class="text-ink-30 group-hover:text-ink-70"
-			>
-				<path
-					d="M12 10V4m0 0H6m6 0l-7.833 7.833"
-					stroke="currentColor"
-					stroke-width="1"
-					stroke-linecap="round"
-					stroke-linejoin="round"></path>
-			</svg>
-		</a>
+		<a href="/links" class="bg-ink/10 px-[0.2em] text-ink no-underline hover:bg-ink/30">Links</a>
 		<button
 			type="button"
-			class="group ml-auto inline-flex cursor-pointer items-center gap-1.5 text-ink transition-colors duration-100 hover:text-ink-80"
+			class="cursor-pointer bg-ink/10 px-[0.2em] text-ink hover:bg-ink/30"
 			data-theme-toggle
-			aria-label="Toggle theme"
 		>
-			<svg
-				width="15"
-				height="15"
-				viewBox="0 0 24 24"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-				aria-hidden="true"
-				class="text-ink-30 transition-colors duration-100 group-hover:text-ink-70 dark:hidden"
-			>
-				<path
-					d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
-					stroke="currentColor"
-					stroke-width="1.5"
-					stroke-linecap="round"
-					stroke-linejoin="round"></path>
-			</svg>
-			<svg
-				width="15"
-				height="15"
-				viewBox="0 0 24 24"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-				aria-hidden="true"
-				class="hidden text-ink-30 transition-colors duration-100 group-hover:text-ink-70 dark:block"
-			>
-				<circle cx="12" cy="12" r="4" fill="currentColor"></circle>
-				<path
-					d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-					stroke="currentColor"
-					stroke-width="1.5"
-					stroke-linecap="round"></path>
-			</svg>
+			<span class="lowercase dark:hidden">Dark mode</span>
+			<span class="hidden lowercase dark:inline">Light mode</span>
 		</button>
-	</div>
+	</nav>
+	<p class="mt-4 text-ink-40">© {new Date().getFullYear()} Theo Kirk</p>
 </footer>
 
 <script>

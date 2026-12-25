@@ -9,7 +9,10 @@ export const projects = [
 			'Run ImageMagick filters directly in the browser through WebAssembly. Everything is local: no servers, no uploads.',
 		shortDescription: 'Browser-based ImageMagick',
 		tech: ['Svelte', 'WebAssembly', 'TypeScript'],
-		firstCommit: '10 Apr 2026',
+		// The earlier WASMagick-vite repository began on 23 Nov 2025.
+		firstCommit: '23 Nov 2025',
+		lastCommit: '21 Dec 2026',
+		ongoing: true,
 		media: [
 			'https://res.cloudinary.com/dvnkil9d4/image/upload/v1782515675/wasmagick_owgsva.webp',
 			'https://res.cloudinary.com/dvnkil9d4/video/upload/v1782514387/wasmagick__ug5f2q.mp4'
@@ -23,7 +26,9 @@ export const projects = [
 		description: 'Transfer files and directories between machines over a local network.',
 		shortDescription: 'LAN file transfer',
 		tech: ['Rust', 'Tokio'],
-		firstCommit: '19 Aug 2026'
+		firstCommit: '23 Jun 2026',
+		lastCommit: '28 Nov 2026',
+		ongoing: true
 	},
 	{
 		id: 'audioshare',
@@ -35,6 +40,7 @@ export const projects = [
 		shortDescription: 'Lossless audio sharing',
 		tech: ['Svelte', 'TypeScript', 'Drizzle'],
 		firstCommit: '25 May 2026',
+		lastCommit: '7 Aug 2026',
 		media: [
 			'https://res.cloudinary.com/dvnkil9d4/image/upload/v1782515675/audioshare1_z17tz0.webp',
 			'https://res.cloudinary.com/dvnkil9d4/image/upload/v1782515675/audioshare2_n4wyrq.webp'
@@ -49,17 +55,9 @@ export const projects = [
 			'Download and stitch massive zoomable images from museum archives. Outputs JPEG XL with multithreaded encoding and colour profile preservation.',
 		shortDescription: 'Tiled image downloader and stitcher',
 		tech: ['Rust'],
-		firstCommit: '24 May 2026'
-	},
-	{
-		id: 'voxor',
-		title: 'Voxor',
-		github: 'https://github.com/Kirkr101/Voxor',
-		description:
-			'Self-hosted chat with threading, typing indicators, LaTeX rendering, and a CMD+K quick-search modal.',
-		shortDescription: 'Self-hosted realtime chat',
-		tech: ['Python', 'Flask', 'JavaScript'],
-		firstCommit: '13 Oct 2024'
+		firstCommit: '24 May 2026',
+		lastCommit: '16 Aug 2026',
+		ongoing: true
 	},
 	{
 		id: 'cpusim',
@@ -70,7 +68,8 @@ export const projects = [
 			'A 16-bit CPU emulator written from scratch, including a custom assembler and binary simulator. Handles arithmetic, stack ops, and function calls.',
 		shortDescription: '16-bit CPU emulator',
 		tech: ['C'],
-		firstCommit: '19 Apr 2025'
+		firstCommit: '19 Apr 2025',
+		lastCommit: '19 Oct 2025'
 	},
 	{
 		id: 'streamline',
@@ -81,7 +80,8 @@ export const projects = [
 			'Copy large folders across a local network without SFTP or Samba overhead. Zips, chunks, and transfers in parallel with SHA256 verification.',
 		shortDescription: 'Parallel local-network file transfer',
 		tech: ['Rust'],
-		firstCommit: '31 Aug 2024'
+		firstCommit: '31 Aug 2024',
+		lastCommit: '7 Aug 2026'
 	},
 	{
 		id: 'linux-keylogger',
@@ -92,7 +92,8 @@ export const projects = [
 			'A minimal daemon that hooks Linux input device drivers to log keystrokes. Written as a low-level systems exercise.',
 		shortDescription: 'Linux input-device logger',
 		tech: ['C'],
-		firstCommit: '15 May 2025'
+		firstCommit: '15 May 2025',
+		lastCommit: '15 May 2025'
 	},
 	{
 		id: 'mini_malloc',
@@ -102,7 +103,8 @@ export const projects = [
 		description: 'A minimal memory allocator written in C as a learning exercise.',
 		shortDescription: 'Minimal memory allocator',
 		tech: ['C'],
-		firstCommit: '23 Jun 2026'
+		firstCommit: '23 Jun 2026',
+		lastCommit: '26 Jun 2026'
 	},
 	{
 		id: 'open-gallery',
@@ -113,7 +115,8 @@ export const projects = [
 			"Browse the National Gallery's collection with full historical metadata, search, and filtering.",
 		shortDescription: 'National Gallery collection browser',
 		tech: ['Go', 'SQLite'],
-		firstCommit: '12 Oct 2025'
+		firstCommit: '12 Oct 2025',
+		lastCommit: '20 Dec 2025'
 	},
 	{
 		id: 'rmt-debrid',
@@ -124,6 +127,17 @@ export const projects = [
 			'Manage torrent downloads through Real-Debrid from a web dashboard, with real-time progress over WebSockets.',
 		shortDescription: 'Real-Debrid torrent dashboard',
 		tech: ['Python', 'FastAPI', 'WebSocket'],
-		firstCommit: '24 Apr 2025'
+		firstCommit: '24 Apr 2025',
+		lastCommit: '8 Oct 2026',
+		ongoing: true
 	}
-];
+].sort((a, b) => Number('ongoing' in b && b.ongoing) - Number('ongoing' in a && a.ongoing));
+
+// Repository activity is a snapshot; a last commit does not imply completion.
+export function projectActivity(project: {
+	firstCommit: string;
+	lastCommit: string;
+	ongoing?: boolean;
+}) {
+	return `${project.firstCommit.slice(-4)} – ${project.ongoing ? '////' : project.lastCommit.slice(-4)}`;
+}

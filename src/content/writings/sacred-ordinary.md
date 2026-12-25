@@ -1,4 +1,5 @@
 ---
+unlisted: true
 title: 'Rooms, Light, Reverence'
 longTitle: 'The Sacred Ordinary: The Domestic Vision of Pieter de Hooch'
 date: '2025-12-31'

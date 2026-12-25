@@ -22,12 +22,12 @@ const exif = photographyExif[image.id] ?? [];
 <Layout title={`${image.id} · ${city} Photography`} description={`A photograph from ${city}.`}>
 	<link rel="preconnect" href="https://res.cloudinary.com" slot="head" />
 	<div class="flex min-h-[calc(100dvh-4rem)] flex-col items-center px-6 py-6 md:py-16">
-		<div class="w-full max-w-[600px]">
+		<div class="w-full max-w-[500px]">
 			<div class="mb-8 h-px bg-bd"></div>
 			<img
 				src={image.url}
 				srcset={image.srcset.replaceAll('w_800', 'w_600')}
-				sizes="(max-width: 640px) 100vw, 600px"
+				sizes="(max-width: 640px) 100vw, 500px"
 				alt={`Photo from ${city}`}
 				style={`aspect-ratio: ${image.aspectRatio}`}
 				class="h-auto max-h-[80vh] w-full rounded-sm border border-bd object-contain"

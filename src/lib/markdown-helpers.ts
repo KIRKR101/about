@@ -1,14 +1,28 @@
 // Helpers to generate markdown for content-negotiation.
 // Each page imports its helper and returns Response when Astro.locals.prefersMarkdown.
 
-import { SITE_DOMAIN, SITE_URL } from './site';
+import { SITE_URL } from './site';
+import { projectActivity } from './projects-data';
 
-export function indexMarkdown(): string {
-	return `# ${SITE_DOMAIN}
+export function indexMarkdown(
+	writings: { id: string; title: string; date: string }[],
+	projects: {
+		id: string;
+		title: string;
+		github: string;
+		firstCommit: string;
+		lastCommit: string;
+		ongoing?: boolean;
+	}[]
+): string {
+	return `# Theo Kirk
 
-I'm a first year CompE student at Warwick. I enjoy C and TypeScript, and web tech more generally; this site is built on Astro. I'm also interested in politics, philosophy, economics, photography, and art — particularly Dutch.
+Computer Engineering student at Warwick.
 
-About / Writings / Projects / Photos / Art: ${SITE_URL}/about, ${SITE_URL}/writings, ${SITE_URL}/projects, ${SITE_URL}/photography, ${SITE_URL}/art
+About / Photos / Art: ${SITE_URL}/about, ${SITE_URL}/photography, ${SITE_URL}/art
+
+${writingsMarkdown(writings.map((writing) => ({ ...writing, file: writing.id })))}
+${projectsMarkdown(projects)}
 `;
 }
 
@@ -33,11 +47,19 @@ export function writingsMarkdown(
 }
 
 export function projectsMarkdown(
-	projects: { id: string; title: string; shortDescription?: string | null; firstCommit: string }[]
+	projects: {
+		id: string;
+		title: string;
+		github: string;
+		shortDescription?: string | null;
+		firstCommit: string;
+		lastCommit: string;
+		ongoing?: boolean;
+	}[]
 ): string {
-	let out = `# Projects\n\n`;
+	let out = `# Projects\n\nYears show the project start and latest repository commit, checked 21 Dec 2026; //// means ongoing. Dates do not imply continuous work or completion. Dezoomify's dates refer to the fork.\n\n`;
 	for (const p of projects) {
-		out += `- [${p.title}](${SITE_URL}/project/${p.id}) — ${p.shortDescription ?? ''} (${p.firstCommit})\n`;
+		out += `- [${p.title}](${p.github})${p.shortDescription ? ` — ${p.shortDescription}` : ''} (${projectActivity(p)}${p.id === 'streamline' ? '; archived' : ''})\n`;
 	}
 	return out;
 }
@@ -66,5 +88,5 @@ export function photographyMarkdown(cities: string[]): string {
 }
 
 export function notFoundMarkdown(): string {
-	return `# 404 — Not Found\n\nThe page you're looking for doesn't exist.\n\n- [Home](${SITE_URL}/)\n- [Writings](${SITE_URL}/writings)\n- [Projects](${SITE_URL}/projects)\n- Sitemap: ${SITE_URL}/sitemap.xml\n- Full text: ${SITE_URL}/llms-full.txt\n`;
+	return `# 404 — Not Found\n\nThe page you're looking for doesn't exist.\n\n- [Home](${SITE_URL}/)\n- [Writings](${SITE_URL}/#writings)\n- [Projects](${SITE_URL}/#projects)\n- Sitemap: ${SITE_URL}/sitemap.xml\n- Full text: ${SITE_URL}/llms-full.txt\n`;
 }

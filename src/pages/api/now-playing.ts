@@ -13,6 +13,7 @@ export const prerender = false;
 type SpotifyImage = { url?: string; width?: number };
 type SpotifyTrack = {
 	title?: string;
+	cleanTitle?: string;
 	artist?: string;
 	album?: string;
 	songUrl?: string;
@@ -89,7 +90,7 @@ const validTrack = (track: { title?: unknown; artist?: unknown }) =>
 
 const fromSpotify = (track: SpotifyTrack): NowPlaying => ({
 	source: 'spotify',
-	title: track.title || 'Unknown track',
+	title: track.cleanTitle?.trim() || track.title || 'Unknown track',
 	artist: track.artist || 'Unknown artist',
 	album: track.album || null,
 	url: firstUrl(track.songUrl, track.externalUrl, track.trackUrl),
