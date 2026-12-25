@@ -1,0 +1,122 @@
+<p class="mt-1 min-h-[1.6em] max-w-[500px] text-[13px] leading-[1.6] text-ink-40" data-reading>
+	<span data-reading-skeleton aria-hidden="true">Loading reading…</span>
+	<span data-reading-content class="hidden" aria-live="polite" aria-atomic="true">
+		<span data-reading-status>Reading </span><span data-reading-books></span>
+	</span>
+</p>
+
+<script>
+	type ReadingEntry = { book?: { title?: unknown; slug?: unknown; authors?: unknown } };
+	type Book = { title: string; slug: string | null; authors?: string[] };
+	type CachedReading = { book: Book | null; savedAt: number };
+	const CACHE_KEY = 'currently-reading-v3';
+	const CACHE_TTL = 12 * 60 * 60 * 1000;
+
+	function readCache(): CachedReading | null {
+		try {
+			const cached = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
+			if (
+				!cached ||
+				!Number.isFinite(cached.savedAt) ||
+				cached.savedAt > Date.now() ||
+				(cached.book !== null &&
+					(typeof cached.book?.title !== 'string' ||
+						!cached.book.title.trim() ||
+						(typeof cached.book.slug !== 'string' && cached.book.slug !== null) ||
+						(cached.book.authors !== undefined &&
+							(!Array.isArray(cached.book.authors) ||
+								!cached.book.authors.every((author: unknown) => typeof author === 'string')))))
+			)
+				return null;
+			return cached as CachedReading;
+		} catch {
+			return null;
+		}
+	}
+
+	async function showCurrentlyReading() {
+		const root = document.querySelector<HTMLElement>('[data-reading]');
+		const list = root?.querySelector('[data-reading-books]');
+		const status = root?.querySelector('[data-reading-status]');
+		const skeleton = root?.querySelector('[data-reading-skeleton]');
+		const content = root?.querySelector('[data-reading-content]');
+		if (!root || !list || !status || !skeleton || !content) return;
+
+		const render = (book: Book | null) => {
+			if (!root.isConnected) return;
+			list.replaceChildren();
+			skeleton.classList.add('hidden');
+			content.classList.remove('hidden');
+			if (!book) {
+				status.textContent = 'Reading nothing right now';
+				return;
+			}
+			status.textContent = 'Reading ';
+			if (book.slug) {
+				const link = document.createElement('a');
+				link.href = `https://hardcover.app/books/${encodeURIComponent(book.slug)}`;
+				link.target = '_blank';
+				link.rel = 'noopener noreferrer';
+				link.className =
+					'underline decoration-transparent underline-offset-2 transition-[text-decoration-color] duration-100 hover:decoration-current';
+				link.textContent = book.title;
+				list.append(link);
+			} else {
+				list.append(document.createTextNode(book.title));
+			}
+			if (book.authors?.length) {
+				list.append(document.createTextNode(` by ${book.authors[book.authors.length - 1]}`));
+			}
+		};
+
+		const cached = readCache();
+		if (cached) {
+			render(cached.book);
+			if (Date.now() - cached.savedAt < CACHE_TTL && (!cached.book || cached.book.authors)) return;
+		}
+
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), 10_000);
+		try {
+			const response = await fetch('https://hardcover.kirkr.xyz/', { signal: controller.signal });
+			if (!response.ok) throw new Error('Reading feed unavailable');
+			const data: { currently_reading?: ReadingEntry[] } = await response.json();
+			if (!Array.isArray(data?.currently_reading)) throw new Error('Invalid reading feed');
+			const entry = data.currently_reading[0]?.book;
+			if (
+				data.currently_reading.length &&
+				(typeof entry?.title !== 'string' || !entry.title.trim())
+			)
+				throw new Error('Invalid reading feed');
+			const book: Book | null =
+				entry && typeof entry.title === 'string'
+					? {
+							title: entry.title,
+							slug: typeof entry.slug === 'string' && entry.slug.trim() ? entry.slug : null,
+							authors: Array.isArray(entry.authors)
+								? entry.authors.filter(
+										(author): author is string => typeof author === 'string' && !!author.trim()
+									)
+								: []
+						}
+					: null;
+			try {
+				localStorage.setItem(CACHE_KEY, JSON.stringify({ book, savedAt: Date.now() }));
+			} catch {
+				// Storage is optional.
+			}
+			render(book);
+		} catch {
+			if (!cached && root.isConnected) {
+				status.textContent = 'Reading status unavailable';
+				skeleton.classList.add('hidden');
+				content.classList.remove('hidden');
+			}
+		} finally {
+			clearTimeout(timeout);
+		}
+	}
+
+	void showCurrentlyReading();
+	document.addEventListener('astro:after-swap', showCurrentlyReading);
+</script>

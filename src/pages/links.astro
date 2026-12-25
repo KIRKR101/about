@@ -285,8 +285,8 @@ const groups: LinkGroup[] = [
 	}
 ];
 
-if (Astro.locals.prefersMarkdown) {
-	const markdown = [
+const linksMarkdown = () =>
+	[
 		'# Links',
 		...groups.map(({ heading, links }) =>
 			[
@@ -296,8 +296,10 @@ if (Astro.locals.prefersMarkdown) {
 			].join('\n')
 		)
 	].join('\n\n');
+void linksMarkdown;
 
-	return new Response(markdown, {
+if (Astro.locals.prefersMarkdown) {
+	return new Response(linksMarkdown(), {
 		status: 200,
 		headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept' }
 	});
@@ -322,7 +324,12 @@ if (Astro.locals.prefersMarkdown) {
 						</div>
 						<div class="flex flex-col">
 							{links.map(({ title, author, year, url }) => (
-								<a href={url} target="_blank" rel="noopener noreferrer" class="group flex w-full flex-col py-1 no-underline">
+								<a
+									href={url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="group flex w-full flex-col py-1 no-underline"
+								>
 									<div class="flex w-full items-baseline justify-between gap-4">
 										<div class="min-w-0 sm:flex sm:items-baseline">
 											<span class="bg-ink/10 px-[0.2em] text-[15px] text-ink group-hover:bg-ink/30">

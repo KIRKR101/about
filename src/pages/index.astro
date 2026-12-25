@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import NowPlaying from '../components/NowPlaying.astro';
+import CurrentlyReading from '../components/CurrentlyReading.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { projectActivity, projects } from '../lib/projects-data';
 import { indexMarkdown } from '../lib/markdown-helpers';
@@ -42,9 +43,10 @@ const formatDate = (date: string) =>
 				<p class="mt-1.5 text-[15px] leading-[1.5] text-ink-40">
 					Computer Engineering student at Warwick
 				</p>
-				<p class="mt-5 max-w-[500px] text-[13px] leading-[1.6] text-ink-40">
+				<p class="mt-5 min-h-[1.6em] max-w-[500px] text-[13px] leading-[1.6] text-ink-40">
 					<NowPlaying />
 				</p>
+				<CurrentlyReading />
 			</section>
 			<section id="writings" class="max-w-[500px] pb-10">
 				<div class="mb-5">
