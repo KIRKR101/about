@@ -3,12 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import {
-	preprocessMarkdown,
-	renderMarkdown,
-	extractHeadings,
-	getReadingMinutes
-} from '../../scripts/render-markdown';
+import { renderWriting } from '../../lib/writing-render';
 
 export const prerender = false;
 
@@ -38,12 +33,7 @@ let title = entry.data.title;
 let longTitle: string | undefined = entry.data.longTitle;
 let date = entry.data.date;
 let snippet = entry.data.snippet;
-let htmlContent = '';
-
-const preprocessed = preprocessMarkdown(entry.body ?? '');
-htmlContent = renderMarkdown(preprocessed);
-const headings = extractHeadings(preprocessed);
-const readingMinutes = getReadingMinutes(preprocessed);
+const { html: htmlContent, headings, readingMinutes } = renderWriting(entry.id, entry.body ?? '');
 const notFound = false;
 
 function formatDate(dateString: string) {
