@@ -230,8 +230,9 @@ function updateTrack() {
 	setLink(elements.hoverTitle, track.title);
 	setLink(elements.hoverArtist, track.artist);
 	if (elements.hoverCover) {
-		if (imageUrl) {
-			elements.hoverCover.src = imageUrl;
+		const smallestImage = [...track.images].sort((a, b) => a.width - b.width)[0]?.url;
+		if (smallestImage) {
+			elements.hoverCover.src = smallestImage;
 			elements.hoverCover.alt = `Cover art for ${track.title} by ${track.artist}`;
 		} else {
 			elements.hoverCover.removeAttribute('src');
