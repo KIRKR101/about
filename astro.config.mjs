@@ -35,6 +35,7 @@ export default defineConfig({
 	publicDir: './static',
 	outDir: './dist',
 	output: 'server',
+	prefetch: true,
 	adapter: cloudflare({
 		imageService: 'passthrough'
 	}),

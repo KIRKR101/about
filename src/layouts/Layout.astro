@@ -129,3 +129,20 @@ const backHref =
 		</div>
 	</body>
 </html>
+
+<script>
+	import { prefetch } from 'astro:prefetch';
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/writing/"]')) {
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const start = () => {
+			clearTimeout(timer);
+			timer = setTimeout(() => prefetch(link.href), 200);
+		};
+		const cancel = () => clearTimeout(timer);
+		link.addEventListener('mouseenter', start);
+		link.addEventListener('mouseleave', cancel);
+		link.addEventListener('focus', start);
+		link.addEventListener('blur', cancel);
+	}
+</script>
