@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { terminalPage } from './lib/terminal-page';
 
 const PRODUCES = ['text/html', 'text/markdown'];
 
@@ -81,6 +82,22 @@ function appendVaryAccept(headers: Headers): void {
 }
 
 export const onRequest = defineMiddleware(async (ctx, next) => {
+	if (ctx.url.pathname === '/') {
+		// The homepage has a user-agent-specific representation with live data.
+		// Disable Astro's route cache for every variant to avoid cross-client hits.
+		ctx.cache.set(false);
+		if (/^curl\//i.test(ctx.request.headers.get('user-agent') ?? '')) {
+			return new Response(await terminalPage(), {
+				headers: {
+					'Content-Type': 'text/plain; charset=utf-8',
+					'Cache-Control': 'no-store',
+					'Cloudflare-CDN-Cache-Control': 'no-store',
+					Vary: 'Accept, User-Agent'
+				}
+			});
+		}
+	}
+
 	// API routes negotiate their own response types; the HTML/markdown content
 	// negotiation below only applies to pages.
 	if (ctx.url.pathname.startsWith('/api/')) return next();
@@ -105,5 +122,10 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
 	const response = await next();
 	appendVaryAccept(response.headers);
+	if (ctx.url.pathname === '/') {
+		response.headers.append('Vary', 'User-Agent');
+		response.headers.set('Cache-Control', 'no-store');
+		response.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+	}
 	return response;
 });
