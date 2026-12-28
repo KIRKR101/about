@@ -90,7 +90,10 @@ function formatDate(dateString: string) {
 			ogType="article"
 			noindex={entry.data.unlisted}
 		>
-			<div class="mx-auto min-h-0 w-full max-w-[calc(64ch+2rem)] px-4 pt-8 pb-8 font-mono md:max-w-[calc(64ch+4rem)] md:px-8">
+			<div
+				data-writing-page
+				class="mx-auto min-h-0 w-full max-w-[calc(64ch+2rem)] px-4 pt-8 pb-8 font-mono md:max-w-[calc(64ch+4rem)] md:px-8"
+			>
 				<header class="mb-10 w-full">
 					<h1 class="text-[20px] leading-[1.4] font-normal text-balance text-ink sm:text-[22px]">
 						{longTitle || title}
@@ -98,6 +101,13 @@ function formatDate(dateString: string) {
 					<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[13px] text-ink-40">
 						{date && <time datetime={date}>{formatDate(date)}</time>}
 						<span>{readingMinutes} minute read</span>
+						<button
+							type="button"
+							data-writing-print
+							class="cursor-pointer bg-ink/10 px-[0.2em] text-ink-70 hover:bg-ink/30"
+						>
+							Print
+						</button>
 					</div>
 				</header>
 
@@ -164,6 +174,7 @@ function formatDate(dateString: string) {
 	function initWriting() {
 		const article = document.querySelector('[data-writing-article]') as HTMLElement | null;
 		if (!article) return;
+		document.querySelector('[data-writing-print]')?.addEventListener('click', () => window.print());
 
 		// External links: add target="_blank" and rel, plus sr-only
 		article.querySelectorAll('a').forEach((link) => {
