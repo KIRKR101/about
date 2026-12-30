@@ -351,7 +351,10 @@ async function fetchNowPlaying() {
 	isFetching = true;
 	const version = requestVersion;
 	try {
-		const response = await fetch('/api/now-playing', { cache: 'no-store' });
+		const response = await fetch('/api/now-playing', {
+			cache: 'no-store',
+			signal: AbortSignal.timeout(8000)
+		});
 		if (!response.ok) throw new Error(`Now playing ${response.status}`);
 		const data = (await response.json()) as NowPlaying;
 		const receivedAt = performance.now();
@@ -418,6 +421,7 @@ async function fetchNowPlaying() {
 	} catch {
 		if (version !== requestVersion) return;
 		// Keep the last known track visible during a transient network or API error.
+		if (!currentTrack && els?.skeleton) els.skeleton.textContent = 'Music unavailable; retrying…';
 		if (!document.hidden) {
 			pollId = setTimeout(
 				() => {
