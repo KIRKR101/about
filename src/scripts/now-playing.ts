@@ -43,6 +43,7 @@ type Elements = {
 };
 
 const POLL_INTERVAL = 15_000;
+const CACHED_TRACK_DISPLAY_MS = 5_000;
 const LINK_CLASS =
 	'underline decoration-transparent underline-offset-2 transition-[text-decoration-color] duration-100 hover:decoration-current';
 
@@ -62,9 +63,12 @@ let renderedKey: string | null = null;
 let requestVersion = 0;
 let failures = 0;
 let nextPollAt = 0;
+let cachedTrackDisplayUntil = 0;
 
 try {
-	const cached = JSON.parse(sessionStorage.getItem('now-playing') ?? 'null');
+	const cached = JSON.parse(
+		localStorage.getItem('now-playing') ?? sessionStorage.getItem('now-playing') ?? 'null'
+	);
 	const track = cached?.track as NowPlaying | undefined;
 	const age = Date.now() - cached?.savedAt;
 	if (
@@ -76,10 +80,10 @@ try {
 		typeof track.isPlaying === 'boolean' &&
 		Array.isArray(track.images) &&
 		Number.isFinite(age) &&
-		age >= 0 &&
-		age < 300_000
+		age >= 0
 	) {
 		currentTrack = track;
+		cachedTrackDisplayUntil = performance.now() + CACHED_TRACK_DISPLAY_MS;
 		localProgress = Math.min(
 			(Number.isFinite(track.progress) ? Math.max(0, track.progress ?? 0) : 0) +
 				(track.isPlaying ? age : 0),
@@ -87,7 +91,8 @@ try {
 		);
 		progressBase = localProgress;
 		progressAnchor = performance.now();
-		nextPollAt = Number.isFinite(cached.nextPollAt) ? cached.nextPollAt : 0;
+		// Show the saved track immediately, but always refresh it on a new page load.
+		nextPollAt = 0;
 	}
 } catch {
 	// Storage may be unavailable; fetch as usual.
@@ -349,6 +354,7 @@ async function fetchNowPlaying() {
 		const response = await fetch('/api/now-playing', { cache: 'no-store' });
 		if (!response.ok) throw new Error(`Now playing ${response.status}`);
 		const data = (await response.json()) as NowPlaying;
+		const receivedAt = performance.now();
 		if (
 			!data ||
 			data.source !== 'spotify' ||
@@ -361,8 +367,15 @@ async function fetchNowPlaying() {
 		) {
 			throw new Error('Invalid response');
 		}
+		const displayDelay = cachedTrackDisplayUntil - performance.now();
+		if (displayDelay > 0) await new Promise((resolve) => setTimeout(resolve, displayDelay));
 		if (version !== requestVersion) return;
-		const receivedProgress = Number.isFinite(data.progress) ? Math.max(0, data.progress ?? 0) : 0;
+		cachedTrackDisplayUntil = 0;
+		const receivedProgress = Math.min(
+			(Number.isFinite(data.progress) ? Math.max(0, data.progress ?? 0) : 0) +
+				(data.isPlaying ? performance.now() - receivedAt : 0),
+			data.duration ?? Number.POSITIVE_INFINITY
+		);
 		const sameTrack =
 			currentTrack !== null &&
 			trackKey(currentTrack).split('|').slice(0, 4).join('|') ===
@@ -389,7 +402,7 @@ async function fetchNowPlaying() {
 		const recommended = data.stale ? 30_000 : (data.next_poll_ms ?? POLL_INTERVAL);
 		nextPollAt = Date.now() + Math.max(1000, Math.min(recommended, remaining));
 		try {
-			sessionStorage.setItem(
+			localStorage.setItem(
 				'now-playing',
 				JSON.stringify({
 					track: { ...data, progress: localProgress },
